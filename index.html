@@ -1,0 +1,44 @@
+
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSmart Silo Manager</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>AgriSmart Silo Manager</h1>
+    <p>Monitor Grain Storage Levels & Humidity</p>
+
+    <form id="siloForm">
+      <label for="currentStock">Current Stock (kg):</label>
+      <input type="number" id="currentStock" required>
+
+      <label for="newDelivery">New Delivery (kg):</label>
+      <input type="number" id="newDelivery" required>
+
+      <label for="capacity">Silo Capacity (kg):</label>
+      <input type="number" id="capacity" required>
+
+      <label for="humidity">Humidity Level (%):</label>
+      <input type="number" id="humidity" required>
+
+      <button type="submit">Update Silo</button>
+    </form>
+
+    <div class="silo-container">
+      <div class="silo">
+        <div id="grainLevel"></div>
+      </div>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <script src="indwx.js"></script>
+</body>
+</html>
