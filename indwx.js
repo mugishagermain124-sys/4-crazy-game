@@ -1,51 +1,56 @@
-// script.js
 document.getElementById("siloForm").addEventListener("submit", function(e) {
+  // 1. Prevent the page from refreshing on form submit
   e.preventDefault();
 
-  let currentStock = parseFloat(document.getElementById("currentStock").value);
-  let newDelivery = parseFloat(document.getElementById("newDelivery").value);
-  let capacity = parseFloat(document.getElementById("capacity").value);
-  let humidity = parseFloat(document.getElementById("humidity").value);
+  // 2. Capture input values
+  const currentStock = parseFloat(document.getElementById("currentStock").value);
+  const newDelivery = parseFloat(document.getElementById("newDelivery").value);
+  const capacity = parseFloat(document.getElementById("capacity").value);
+  const humidity = parseFloat(document.getElementById("humidity").value);
 
-  let totalStock = currentStock + newDelivery;
+  // 3. Select display elements
+  const grainLevel = document.getElementById("grainLevel");
+  const result = document.getElementById("result");
 
-  let grainLevel = document.getElementById("grainLevel");
-  let result = document.getElementById("result");
-
-  // Calculate fill percentage
+  // 4. Perform calculations
+  const totalStock = currentStock + newDelivery;
   let fillPercentage = (totalStock / capacity) * 100;
 
-  // Prevent visual overflow beyond container
-  if (fillPercentage > 100) {
-    fillPercentage = 100;
+  // 5. Visual Logic: Cap the visual height at 100%
+  let visualHeight = fillPercentage;
+  if (visualHeight > 100) {
+    visualHeight = 100;
   }
 
-  grainLevel.style.height = fillPercentage + "%";
+  // Update the height of the golden grain bar
+  grainLevel.style.height = visualHeight + "%";
 
-  // Humidity color change
+  // 6. Humidity Color Logic
+  // If humidity is dangerous (>70%), turn the grain red. 
+  // If it's safe, use the theme's gold color.
   if (humidity > 70) {
-    grainLevel.style.background = "red";
+    grainLevel.style.backgroundColor = "#e63946"; // Danger Red
   } else {
-    grainLevel.style.background = "goldenrod";
+    grainLevel.style.backgroundColor = "#ffb703"; // Grain Gold
   }
 
-  // Overflow warning
+  // 7. Generate Result Message
+  let statusHTML = `<h3>Total Stock: ${totalStock.toLocaleString()} kg</h3>`;
+  
   if (totalStock > capacity) {
-    result.innerHTML = `
-      <h3>Total Stock: ${totalStock.toFixed(0)} kg</h3>
-      <h3 style="color:red;">⚠ Warning: Silo Overflow!</h3>
-    `;
-    alert("Warning! Silo capacity exceeded.");
+    statusHTML += `<h3 style="color: #e63946;">⚠ Warning: Silo Overflow!</h3>`;
+    // Brief delay for the alert so the user sees the visual change first
+    setTimeout(() => alert("Warning! Silo capacity exceeded."), 100);
   } else {
-    result.innerHTML = `
-      <h3>Total Stock: ${totalStock.toFixed(0)} kg</h3>
-      <h3>Silo Fill Level: ${fillPercentage.toFixed(0)}%</h3>
-    `;
+    statusHTML += `<h3>Silo Fill Level: ${fillPercentage.toFixed(1)}%</h3>`;
   }
 
-  // Humidity warning
+  // 8. Add Humidity Warning to the result box
   if (humidity > 70) {
-    result.innerHTML += <h3 style="color:red;">⚠ High Humidity Detected!</h3>;
-    alert("High humidity may damage stored grain.");
+    statusHTML += `<h3 style="color: #e63946;">⚠ High Humidity Detected!</h3>`;
+    setTimeout(() => alert("High humidity may damage stored grain."), 150);
   }
+
+  // Update the DOM with the final report
+  result.innerHTML = statusHTML;
 });

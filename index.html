@@ -1,43 +1,97 @@
-
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AgriSmart Silo Manager</title>
+
   <link rel="stylesheet" href="index.css">
 </head>
 <body>
 
-  <div class="container">
-    <h1>AgriSmart Silo Manager</h1>
-    <p>Monitor Grain Storage Levels & Humidity</p>
+  <nav class="navbar">
+    <div class="nav-logo">🌾 Agri<span>Smart</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Dashboard</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+    </ul>
+  </nav>
 
-    <form id="siloForm">
-      <label for="currentStock">Current Stock (kg):</label>
-      <input type="number" id="currentStock" required>
+  <header id="home" class="hero">
+    <div class="container">
+      <h1>Silo Management System</h1>
+      <p>Precision grain monitoring at your fingertips.</p>
 
-      <label for="newDelivery">New Delivery (kg):</label>
-      <input type="number" id="newDelivery" required>
+      <form id="siloForm">
+        <div class="input-group">
+          <label for="currentStock">Current Stock (kg)</label>
+          <input type="number" id="currentStock" placeholder="e.g. 5000" required>
+        </div>
 
-      <label for="capacity">Silo Capacity (kg):</label>
-      <input type="number" id="capacity" required>
+        <div class="input-group">
+          <label for="newDelivery">New Delivery (kg)</label>
+          <input type="number" id="newDelivery" placeholder="e.g. 1200" required>
+        </div>
 
-      <label for="humidity">Humidity Level (%):</label>
-      <input type="number" id="humidity" required>
+        <div class="input-group">
+          <label for="capacity">Silo Capacity (kg)</label>
+          <input type="number" id="capacity" placeholder="e.g. 10000" required>
+        </div>
 
-      <button type="submit">Update Silo</button>
-    </form>
+        <div class="input-group">
+          <label for="humidity">Humidity Level (%)</label>
+          <input type="number" id="humidity" placeholder="0-100" required>
+        </div>
 
-    <div class="silo-container">
-      <div class="silo">
-        <div id="grainLevel"></div>
+        <button type="submit" class="btn-primary">Update Silo Status</button>
+      </form>
+
+      <div class="silo-wrapper">
+        <div class="silo">
+          <div id="grainLevel"></div>
+          <div class="silo-glass"></div>
+        </div>
+        <p class="silo-label">Main Silo A-1</p>
+      </div>
+
+      <div id="result"></div>
+    </div>
+  </header>
+
+  <section id="about" class="section light-bg">
+    <div class="content-width">
+      <h2>About Our Technology</h2>
+      <p>AgriSmart uses real-time data visualization to help farmers prevent grain spoilage. By monitoring the intersection of capacity and humidity, we ensure your harvest stays safe and profitable.</p>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="content-width">
+      <h2>Professional Services</h2>
+      <div class="services-grid">
+        <div class="card">
+          <div class="icon">📊</div>
+          <h3>Inventory Tracking</h3>
+          <p>Automated calculations of available space and current stock weight.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💧</div>
+          <h3>Moisture Alerts</h3>
+          <p>Instant visual warnings when humidity levels threaten grain quality.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📱</div>
+          <h3>Remote Access</h3>
+          <p>Monitor your silos from any device, anywhere in the world.</p>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div id="result"></div>
-  </div>
+  <footer>
+    <p>&copy; 2026 AgriSmart Agriculture Solutions | Designed for Modern Farming</p>
+  </footer>
 
   <script src="indwx.js"></script>
 </body>
